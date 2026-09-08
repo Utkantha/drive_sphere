@@ -1,0 +1,130 @@
+.shared-file-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.shared-file-content {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.file-preview {
+  margin-bottom: 32px;
+}
+
+.file-icon-large {
+  font-size: 64px;
+  color: #1976d2;
+  margin-bottom: 16px;
+}
+
+.file-preview h2 {
+  margin: 16px 0 8px 0;
+  color: #333;
+  font-size: 24px;
+}
+
+.file-meta {
+  color: #666;
+  font-size: 14px;
+}
+
+.permissions-info {
+  margin: 24px 0;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.permissions-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.permissions-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 4px 12px;
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.download-btn {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+.login-prompt {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.login-prompt p {
+  margin-bottom: 12px;
+  color: #666;
+}
+
+.password-prompt {
+  text-align: center;
+}
+
+.lock-icon {
+  font-size: 48px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.password-prompt h2 {
+  margin: 16px 0 8px 0;
+  color: #333;
+}
+
+.password-prompt p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.password-prompt form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.password-prompt input {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.password-prompt button {
+  width: 100%;
+}
+

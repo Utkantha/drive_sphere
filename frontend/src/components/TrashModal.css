@@ -1,0 +1,61 @@
+.trash-modal {
+  max-width: 700px;
+  max-height: 80vh;
+}
+
+.trash-content {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.empty-trash {
+  padding: 60px 20px;
+  text-align: center;
+  color: #666;
+}
+
+.trash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trash-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.trash-item-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.trash-item-meta {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.trash-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.trash-item-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+

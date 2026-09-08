@@ -1,0 +1,11 @@
+.create-folder-modal {
+  max-width: 400px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
