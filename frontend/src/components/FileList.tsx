@@ -1,5 +1,4 @@
-import { FiFile, FiFolder, FiDownload, FiTrash2, FiShare2, FiEdit2 } from 'react-icons/fi';
-import { formatDistanceToNow } from 'date-fns';
+import { useState } from 'react';
 import type { FileItem } from '../types';
 import './FileList.css';
 
@@ -8,37 +7,41 @@ interface FileListProps {
   onDelete: (id: string) => void;
   onDownload: (id: string) => void;
   onShare: (file: FileItem) => void;
-  onNavigate: (folderId: string | null) => void;
-  onRename?: (id: string, newName: string) => void;
+  onNavigate: (id: string | null) => void;
+  onRename: (id: string, newName: string) => void;
 }
 
 const FileList = ({ files, onDelete, onDownload, onShare, onNavigate, onRename }: FileListProps) => {
-  const formatSize = (bytes?: number) => {
-    if (!bytes) return '-';
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
-    if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
-  };
-
-  const handleRename = (file: FileItem) => {
-    const newName = prompt('Enter new name:', file.name);
-    if (newName && newName.trim() && newName !== file.name && onRename) {
-      onRename(file._id, newName.trim());
-    }
-  };
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editName, setEditName] = useState('');
 
   if (files.length === 0) {
-    return (
-      <div className="file-list-empty">
-        <p>No files or folders yet. Upload a file or create a folder to get started.</p>
-      </div>
-    );
+    return <div className="empty-state">No files or folders here.</div>;
   }
+
+  const handleEditStart = (file: FileItem) => {
+    setEditingId(file._id);
+    setEditName(file.name);
+  };
+
+  const handleEditSave = (id: string) => {
+    if (editName.trim()) {
+      onRename(id, editName.trim());
+    }
+    setEditingId(null);
+  };
+
+  const formatSize = (bytes?: number) => {
+    if (!bytes) return '--';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
 
   return (
     <div className="file-list">
-      <table className="file-table">
+      <table>
         <thead>
           <tr>
             <th>Name</th>
@@ -49,56 +52,42 @@ const FileList = ({ files, onDelete, onDownload, onShare, onNavigate, onRename }
           </tr>
         </thead>
         <tbody>
-          {files.map((file) => (
-            <tr key={file._id} className="file-row">
-              <td className="file-name-cell">
-                <div className="file-name" onClick={() => file.type === 'folder' && onNavigate(file._id)}>
-                  {file.type === 'folder' ? (
-                    <FiFolder className="file-icon folder-icon" />
-                  ) : (
-                    <FiFile className="file-icon" />
-                  )}
-                  <span>{file.name}</span>
-                </div>
-              </td>
-              <td>{file.type === 'folder' ? 'Folder' : file.mimeType || 'File'}</td>
-              <td>{formatSize(file.size)}</td>
-              <td>{formatDistanceToNow(new Date(file.updatedAt), { addSuffix: true })}</td>
+          {files.map(file => (
+            <tr key={file._id}>
               <td>
-                <div className="file-actions">
-                  {file.type === 'file' && (
-                    <button
-                      className="action-btn"
-                      onClick={() => onDownload(file._id)}
-                      title="Download"
-                    >
-                      <FiDownload />
-                    </button>
-                  )}
-                  {onRename && (
-                    <button
-                      className="action-btn"
-                      onClick={() => handleRename(file)}
-                      title="Rename"
-                    >
-                      <FiEdit2 />
-                    </button>
-                  )}
-                  <button
-                    className="action-btn"
-                    onClick={() => onShare(file)}
-                    title="Share"
+                {editingId === file._id ? (
+                  <div className="edit-mode">
+                    <input 
+                      type="text" 
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleEditSave(file._id)}
+                      autoFocus
+                    />
+                    <button onClick={() => handleEditSave(file._id)}>Save</button>
+                    <button onClick={() => setEditingId(null)}>Cancel</button>
+                  </div>
+                ) : (
+                  <div 
+                    className={`file-name ${file.type === 'folder' ? 'folder-link' : ''}`}
+                    onClick={() => file.type === 'folder' && onNavigate(file._id)}
+                    style={{ cursor: file.type === 'folder' ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
-                    <FiShare2 />
-                  </button>
-                  <button
-                    className="action-btn delete-btn"
-                    onClick={() => onDelete(file._id)}
-                    title="Delete"
-                  >
-                    <FiTrash2 />
-                  </button>
-                </div>
+                    <span className="icon">{file.type === 'folder' ? '📁' : '📄'}</span>
+                    {file.name}
+                  </div>
+                )}
+              </td>
+              <td>{file.type}</td>
+              <td>{formatSize(file.size)}</td>
+              <td>{new Date(file.updatedAt).toLocaleDateString()}</td>
+              <td className="actions">
+                <button onClick={() => handleEditStart(file)}>Rename</button>
+                <button onClick={() => onShare(file)}>Share</button>
+                {file.type === 'file' && (
+                  <button onClick={() => onDownload(file._id)}>Download</button>
+                )}
+                <button onClick={() => onDelete(file._id)} className="danger">Delete</button>
               </td>
             </tr>
           ))}
@@ -109,4 +98,3 @@ const FileList = ({ files, onDelete, onDownload, onShare, onNavigate, onRename }
 };
 
 export default FileList;
-

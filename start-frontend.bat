@@ -10,3 +10,5 @@ echo Starting server...
 call npm run dev
 pause
 
+
+

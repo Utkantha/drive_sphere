@@ -128,3 +128,5 @@ If port 5000 or 5173 is busy:
 3. Check terminal output for error messages
 4. Verify MongoDB is accessible
 
+
+

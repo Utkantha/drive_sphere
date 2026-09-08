@@ -24,6 +24,7 @@ function App() {
           />
           <Route path="/shared/:token" element={<SharedFile />} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Router>
     </AuthProvider>

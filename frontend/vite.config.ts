@@ -13,5 +13,15 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    outDir: 'dist',
+    rollupOptions: {
+      output: {
+        manualChunks: undefined,
+      },
+    },
+  },
+  // Fix for production routing - use absolute path for Vercel
+  base: '/',
 })
 

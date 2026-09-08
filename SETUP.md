@@ -123,3 +123,5 @@ http://localhost:5173
 3. Check if ports 5000 and 5173 are free
 4. Make sure MongoDB is accessible
 
+
+

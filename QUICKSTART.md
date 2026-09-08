@@ -70,3 +70,5 @@ npm run dev
 - Configure SMTP settings in backend `.env` if you want email notifications
 - Sharing will still work without email configuration
 
+
+
